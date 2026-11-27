@@ -1,0 +1,875 @@
+/* =========================================================
+   SNAPAHOLIC HEADER — DESIGN SYSTEM
+   يعتمد على المتغيرات الموجودة في index.css
+========================================================= */
+
+
+/* =========================================================
+   01. HEADER BASE
+========================================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border-light);
+  transition: box-shadow var(--transition-normal) var(--ease-smooth);
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-card);
+}
+
+
+/* =========================================================
+   02. ANNOUNCEMENT BAR
+========================================================= */
+
+.announcement-bar {
+  min-height: 29px;
+  padding: 4px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 28px);
+  background: var(--color-background-dark);
+  color: #fff;
+}
+
+.announcement-content {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-english);
+  font-size: clamp(10px, 0.9vw, 12px);
+  font-weight: 700;
+}
+
+.announcement-content svg {
+  color: var(--color-brand);
+}
+
+
+/* =========================================================
+   03. MAIN HEADER
+========================================================= */
+
+.header-main {
+  width: min(100% - 60px, 1450px);
+  min-height: 68px;
+  margin-inline: auto;
+  padding-block: 8px;
+
+  display: grid;
+  grid-template-columns: minmax(170px, 220px) minmax(250px, 1fr) minmax(180px, 230px);
+  align-items: center;
+  gap: clamp(20px, 4vw, 55px);
+}
+
+/* Logo */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo img {
+  display: block;
+  width: 100%;
+  max-width: 205px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   04. SEARCH
+========================================================= */
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  margin-inline: auto;
+}
+
+.header-search {
+  width: 100%;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  background: #fff;
+  transition:
+    border-color var(--transition-normal) ease,
+    box-shadow var(--transition-normal) ease;
+}
+
+.header-search:focus-within {
+  border-color: #b9a000;
+  box-shadow: 0 0 0 3px rgba(254, 219, 0, 0.14);
+}
+
+.header-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 20px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-english);
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.header-search input::placeholder {
+  color: #999;
+}
+
+.header-search button {
+  width: 48px;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+
+
+/* Search suggestions */
+
+.search-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 17px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-hover);
+}
+
+.suggestions-heading {
+  margin-bottom: 10px;
+  font-family: var(--font-english);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.suggestion-item {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 5px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-light);
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-english);
+  font-size: 12px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: padding var(--transition-fast) ease;
+}
+
+.suggestion-item:last-child {
+  border-bottom: 0;
+}
+
+.suggestion-item:hover {
+  padding-left: 10px;
+}
+
+.suggestion-item svg:last-child {
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+.no-suggestions {
+  padding-block: 12px;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   05. HEADER ACTIONS
+========================================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(4px, 1vw, 12px);
+}
+
+.header-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+  transition:
+    color var(--transition-fast) ease,
+    transform var(--transition-fast) ease;
+}
+
+.header-icon:hover {
+  background: var(--color-background-soft);
+}
+
+.cart-count {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #111;
+  border-radius: var(--radius-full);
+  background: var(--color-brand);
+  color: #111;
+  font-family: var(--font-english);
+  font-size: 11px;
+  font-weight: 700;
+  animation: cartPop 350ms var(--ease-smooth);
+}
+
+@keyframes cartPop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.header-menu-button {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.header-menu-button:hover {
+  background: var(--color-background-soft);
+}
+
+.mobile-search-button {
+  display: none;
+}
+
+
+/* =========================================================
+   06. DESKTOP NAVIGATION
+========================================================= */
+
+.header-navigation {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px, 2.5vw, 34px);
+  transition:
+    min-height var(--transition-normal) var(--ease-smooth),
+    opacity var(--transition-fast) ease,
+    transform var(--transition-normal) var(--ease-smooth);
+}
+
+.nav-item {
+  position: relative;
+  height: 42px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-item > a,
+.header-navigation > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-family: var(--font-english);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* مؤشر أصفر تحت الرابط بدل تغيير لون النص (تباين أفضل) */
+.nav-item > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transition: transform var(--transition-fast) ease;
+}
+
+.nav-item > a:hover::after,
+.nav-item > a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+
+/* Sale — لون مستقل للعروض */
+
+.header-navigation .nav-sale {
+  padding: 7px 18px;
+  color: #fff;
+  border-radius: var(--radius-full);
+  background: var(--color-sale);
+  transition: background var(--transition-fast) ease;
+}
+
+.header-navigation .nav-sale:hover {
+  background: var(--color-sale-dark);
+  color: #fff;
+}
+
+
+/* =========================================================
+   07. MEGA MENU
+========================================================= */
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 1010;
+  width: min(600px, 85vw);
+  padding: 25px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-hover);
+  transform: translateX(-50%);
+  animation: megaMenuEnter 220ms var(--ease-smooth);
+}
+
+@keyframes megaMenuEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.mega-menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.mega-menu-heading > span {
+  font-family: var(--font-english-heading);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.mega-menu-heading > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mega-menu-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 30px;
+}
+
+.mega-menu-links a {
+  padding: 11px 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  transition:
+    color var(--transition-fast) ease,
+    padding var(--transition-fast) ease;
+}
+
+.mega-menu-links a:hover {
+  padding-left: 6px;
+  color: var(--color-text-primary);
+}
+
+
+/* =========================================================
+   08. SCROLLED HEADER
+========================================================= */
+
+.site-header.is-scrolled .announcement-bar {
+  display: none;
+}
+
+.site-header.is-scrolled .header-navigation {
+  display: none;
+}
+
+.site-header.is-scrolled .header-main {
+  min-height: 65px;
+  padding-block: 8px;
+}
+
+.site-header.is-scrolled .header-menu-button {
+  display: flex;
+}
+
+
+/* =========================================================
+   09. MOBILE SEARCH PANEL
+========================================================= */
+
+.mobile-search-panel {
+  display: none;
+  padding: 0 16px 13px;
+}
+
+.mobile-search-panel.visible {
+  display: block;
+}
+
+.mobile-search-panel .header-search {
+  height: 42px;
+}
+
+
+/* =========================================================
+   10. DRAWER OVERLAY
+========================================================= */
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-normal) ease,
+    visibility var(--transition-normal) ease;
+}
+
+.drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+
+/* =========================================================
+   11. SIDE DRAWER
+========================================================= */
+
+.menu-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1200;
+  width: min(390px, 88vw);
+  height: 100dvh;
+  padding: clamp(22px, 4vw, 35px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.08);
+  transform: translateX(105%);
+  visibility: hidden;
+  transition:
+    transform 450ms var(--ease-smooth),
+    visibility 450ms;
+}
+
+.menu-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+
+/* Drawer header */
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawer-header > span {
+  font-family: var(--font-english-heading);
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.drawer-close {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast) ease,
+    transform var(--transition-fast) ease;
+}
+
+.drawer-close:hover {
+  background: var(--color-brand);
+  transform: rotate(90deg);
+}
+
+
+/* Drawer categories */
+
+.drawer-navigation {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.drawer-category {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.drawer-category-toggle {
+  width: 100%;
+  min-height: 57px;
+  display: grid;
+  grid-template-columns: 1fr 25px;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-english);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.drawer-category .drawer-sale {
+  color: var(--color-sale);
+  font-weight: 700;
+}
+
+.drawer-plus {
+  justify-self: end;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.drawer-submenu {
+  max-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-left: 8px;
+  transition:
+    max-height 350ms var(--ease-smooth),
+    padding 350ms var(--ease-smooth);
+}
+
+.drawer-submenu.expanded {
+  max-height: 250px;
+  padding-bottom: 13px;
+}
+
+.drawer-submenu a {
+  padding-block: 8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast) ease;
+}
+
+.drawer-submenu a:hover {
+  color: var(--color-text-primary);
+}
+
+
+/* Quick links */
+
+.drawer-quick-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.drawer-quick-links a {
+  padding: 12px 8px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition:
+    background var(--transition-fast) ease,
+    border-color var(--transition-fast) ease;
+}
+
+.drawer-quick-links a:hover {
+  background: var(--color-background-soft);
+  border-color: var(--color-border-dark);
+}
+
+
+/* Drawer footer */
+
+.drawer-footer {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.drawer-footer p {
+  margin-bottom: 7px;
+  font-family: var(--font-english-heading);
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.drawer-footer span {
+  font-family: var(--font-english);
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+}
+
+
+/* =========================================================
+   12. TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .header-main {
+    width: calc(100% - 36px);
+    grid-template-columns: minmax(145px, 180px) minmax(180px, 1fr) auto;
+    gap: 18px;
+  }
+
+  .header-logo img {
+    max-width: 175px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .header-navigation {
+    gap: 18px;
+  }
+
+  .header-navigation a {
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================================
+   13. MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .announcement-bar {
+    min-height: 30px;
+    padding-inline: 8px;
+    gap: 10px;
+  }
+
+  .announcement-content {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .announcement-content svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .header-main {
+    width: calc(100% - 26px);
+    min-height: 65px;
+    grid-template-columns: minmax(100px, 1fr) auto;
+    gap: 10px;
+  }
+
+  .header-logo img {
+    max-width: 150px;
+  }
+
+  .desktop-search {
+    display: none;
+  }
+
+  /* 16px يمنع تكبير الشاشة التلقائي عند الضغط على البحث بالآيفون */
+  .header-search input {
+    font-size: 16px;
+  }
+
+  .mobile-search-button {
+    display: flex;
+  }
+
+  .header-actions {
+    gap: 2px;
+  }
+
+  .header-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .header-menu-button {
+    display: flex;
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-navigation {
+    display: none;
+  }
+
+  .site-header.is-scrolled .header-main {
+    min-height: 60px;
+  }
+
+  .site-header.is-scrolled .mobile-search-panel {
+    display: none;
+  }
+
+  .menu-drawer {
+    width: min(360px, 88vw);
+  }
+}
+
+
+/* =========================================================
+   14. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+  .header-main {
+    width: calc(100% - 18px);
+  }
+
+  .header-logo img {
+    max-width: 125px;
+  }
+
+  .header-actions {
+    gap: 0;
+  }
+
+  .header-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .header-menu-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .announcement-content {
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================================
+   15. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .header-navigation,
+  .header-icon,
+  .mega-menu,
+  .menu-drawer,
+  .drawer-overlay,
+  .drawer-submenu,
+  .cart-count {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   16. KEYBOARD FOCUS
+========================================================= */
+
+.site-header :focus-visible,
+.menu-drawer :focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
