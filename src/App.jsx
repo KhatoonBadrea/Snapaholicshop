@@ -1,10 +1,10 @@
-import React from 'react'
-
+import LoadingScreen from "./components/LoadingScreen";
 const App = () => {
   return (
-    <div>
-      11
-    </div>
+<>
+ <LoadingScreen />
+
+</>
   )
 }
 

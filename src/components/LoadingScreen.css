@@ -1,0 +1,130 @@
+.snap-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+}
+
+.sl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Logo */
+
+.sl__mark {
+  position: relative;
+  width: 110px;
+  height: 139px;
+}
+
+.sl__mark img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.sl__ghost {
+  opacity: 0.18;
+  filter: grayscale(1);
+}
+
+.sl__live {
+  clip-path: inset(100% 0 0 0);
+
+  animation: slFill
+    2s cubic-bezier(0.5, 0, 0.3, 1)
+    infinite;
+}
+
+/* Logo animation */
+
+@keyframes slFill {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  55% {
+    clip-path: inset(0);
+  }
+
+  80% {
+    clip-path: inset(0);
+  }
+
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Loading dots */
+
+.sl__dots {
+  display: flex;
+  gap: 6px;
+  overflow: visible;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+
+.sl__dots i {
+  width: 6px;
+  height: 6px;
+
+    flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #FEDB00;
+
+  opacity: 0.25;
+
+  animation: slDot 1.2s ease-in-out infinite;
+}
+
+.sl__dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.sl__dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Dots animation */
+
+@keyframes slDot {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .sl__mark .sl__live {
+    animation: none;
+    clip-path: inset(0);
+  }
+
+  .sl__dots i {
+    animation: none;
+    opacity: 0.6;
+  }
+}
