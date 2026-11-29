@@ -3,13 +3,12 @@
    يعتمد على المتغيرات الموجودة في index.css
 ========================================================= */
 
-
 /* =========================================================
    01. HEADER BASE
 ========================================================= */
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 1000;
   width: 100%;
@@ -21,7 +20,6 @@
 .site-header.is-scrolled {
   box-shadow: var(--shadow-card);
 }
-
 
 /* =========================================================
    02. ANNOUNCEMENT BAR
@@ -51,7 +49,6 @@
   color: var(--color-brand);
 }
 
-
 /* =========================================================
    03. MAIN HEADER
 ========================================================= */
@@ -63,7 +60,10 @@
   padding-block: 8px;
 
   display: grid;
-  grid-template-columns: minmax(170px, 220px) minmax(250px, 1fr) minmax(180px, 230px);
+  grid-template-columns: minmax(170px, 220px) minmax(250px, 1fr) minmax(
+      180px,
+      230px
+    );
   align-items: center;
   gap: clamp(20px, 4vw, 55px);
 }
@@ -82,7 +82,6 @@
   height: auto;
   object-fit: contain;
 }
-
 
 /* =========================================================
    04. SEARCH
@@ -142,7 +141,6 @@
   color: #111;
   cursor: pointer;
 }
-
 
 /* Search suggestions */
 
@@ -214,7 +212,6 @@
   font-size: 12px;
 }
 
-
 /* =========================================================
    05. HEADER ACTIONS
 ========================================================= */
@@ -246,6 +243,7 @@
 
 .header-icon:hover {
   background: var(--color-background-soft);
+ 
 }
 
 .cart-count {
@@ -269,9 +267,15 @@
 }
 
 @keyframes cartPop {
-  0% { transform: scale(0.4); }
-  60% { transform: scale(1.25); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .header-menu-button {
@@ -294,7 +298,6 @@
 .mobile-search-button {
   display: none;
 }
-
 
 /* =========================================================
    06. DESKTOP NAVIGATION
@@ -350,7 +353,6 @@
   transform: scaleX(1);
 }
 
-
 /* Sale — لون مستقل للعروض */
 
 .header-navigation .nav-sale {
@@ -365,7 +367,6 @@
   background: var(--color-sale-dark);
   color: #fff;
 }
-
 
 /* =========================================================
    07. MEGA MENU
@@ -384,6 +385,24 @@
   box-shadow: var(--shadow-hover);
   transform: translateX(-50%);
   animation: megaMenuEnter 220ms var(--ease-smooth);
+}
+/* Fix: Keep Makeup dropdown inside viewport */
+.header-navigation .nav-item:first-child .mega-menu {
+  left: 0;
+  transform: none;
+  animation: megaMenuFromLeft 220ms var(--ease-smooth);
+}
+
+@keyframes megaMenuFromLeft {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes megaMenuEnter {
@@ -440,14 +459,9 @@
   color: var(--color-text-primary);
 }
 
-
 /* =========================================================
    08. SCROLLED HEADER
 ========================================================= */
-
-.site-header.is-scrolled .announcement-bar {
-  display: none;
-}
 
 .site-header.is-scrolled .header-navigation {
   display: none;
@@ -462,7 +476,6 @@
   display: flex;
 }
 
-
 /* =========================================================
    09. MOBILE SEARCH PANEL
 ========================================================= */
@@ -473,13 +486,12 @@
 }
 
 .mobile-search-panel.visible {
-  display: block;
+  /* display: block; */
 }
 
 .mobile-search-panel .header-search {
   height: 42px;
 }
-
 
 /* =========================================================
    10. DRAWER OVERLAY
@@ -504,7 +516,6 @@
   visibility: visible;
   pointer-events: auto;
 }
-
 
 /* =========================================================
    11. SIDE DRAWER
@@ -534,7 +545,6 @@
   transform: translateX(0);
   visibility: visible;
 }
-
 
 /* Drawer header */
 
@@ -573,7 +583,6 @@
   background: var(--color-brand);
   transform: rotate(90deg);
 }
-
 
 /* Drawer categories */
 
@@ -643,7 +652,6 @@
   color: var(--color-text-primary);
 }
 
-
 /* Quick links */
 
 .drawer-quick-links {
@@ -671,7 +679,6 @@
   border-color: var(--color-border-dark);
 }
 
-
 /* Drawer footer */
 
 .drawer-footer {
@@ -693,7 +700,6 @@
   letter-spacing: 1px;
   color: var(--color-text-muted);
 }
-
 
 /* =========================================================
    12. TABLET
@@ -723,12 +729,25 @@
   }
 }
 
+.mobile-search-panel {
+  position: relative;
+}
+
+.mobile-search-panel .search-suggestions {
+  top: calc(100% - 6px);
+  left: 16px;
+  right: 16px;
+  z-index: 1020;
+}
 
 /* =========================================================
    13. MOBILE
 ========================================================= */
 
 @media (max-width: 650px) {
+  .mobile-search-panel.visible {
+    display: block;
+  }
   .announcement-bar {
     min-height: 30px;
     padding-inline: 8px;
@@ -806,7 +825,6 @@
   }
 }
 
-
 /* =========================================================
    14. SMALL MOBILE
 ========================================================= */
@@ -844,7 +862,6 @@
   }
 }
 
-
 /* =========================================================
    15. REDUCED MOTION
 ========================================================= */
@@ -861,15 +878,4 @@
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* =========================================================
-   16. KEYBOARD FOCUS
-========================================================= */
-
-.site-header :focus-visible,
-.menu-drawer :focus-visible {
-  outline: 2px solid #111;
-  outline-offset: 2px;
-  border-radius: 6px;
 }

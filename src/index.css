@@ -1,43 +1,37 @@
 @import "tailwindcss";
 
 /* =========================================================
-   01. GOOGLE FONTS
-========================================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
-
-
-/* =========================================================
    02. THEME — DESIGN TOKENS
    جميع متغيرات التصميم الأساسية
 ========================================================= */
 
 @theme {
-
   /* COLORS — ألوان الهوية */
-  --color-brand: #FEDB00;
-  --color-brand-dark: #D9B900;
-  --color-brand-light: #FFF3A6;
+  --color-brand: #fedb00;
+  --color-brand-dark: #d9b900;
+  --color-brand-light: #fff3a6;
+  --color-brand-primary: #fcc703;
+
+  /* SALE — لون العروض فقط (أبيض عليه تباينه 4.7:1) */
+  --color-sale: #e11d48;
+  --color-sale-dark: #be123c;
 
   /* BACKGROUNDS — الخلفيات */
-  --color-background: #FFFFFF;
-  --color-background-soft: #F8F8F6;
-  --color-background-cream: #FAF8F1;
+  --color-background: #ffffff;
+  --color-background-soft: #f8f8f6;
+  --color-background-cream: #faf8f1;
   --color-background-dark: #171717;
 
   /* TEXT COLORS — ألوان النصوص */
   --color-text-primary: #202020;
   --color-text-secondary: #686868;
   --color-text-muted: #999999;
-  --color-text-light: #FFFFFF;
+  --color-text-light: #ffffff;
 
   /* BORDERS — الحدود */
-  --color-border: #EAEAEA;
-  --color-border-light: #F1F1F1;
-  --color-border-dark: #D5D5D5;
-
-  --color-sale: #E11D48;       /* أبيض عليه تباينه 4.7:1، يعدّي AA */
---color-sale-dark: #BE123C;  /* للـ hover */
+  --color-border: #eaeaea;
+  --color-border-light: #f1f1f1;
+  --color-border-dark: #d5d5d5;
 
   /* TYPOGRAPHY — الخطوط */
 
@@ -47,32 +41,25 @@
   /* خط العناوين الرئيسية */
   --font-english-heading: "Cormorant Garamond", serif;
 
-
   /* FONT SIZES — أحجام الخطوط */
 
   /* العناوين الكبيرة */
-  --text-display: clamp(2.8rem, 6vw, 6rem);
   --text-h1: clamp(2.5rem, 4.5vw, 4.5rem);
   --text-h2: clamp(2rem, 3.5vw, 3.5rem);
   --text-h3: clamp(1.6rem, 2.5vw, 2.5rem);
   --text-h4: clamp(1.3rem, 1.8vw, 1.8rem);
 
   /* النصوص العادية */
-  --text-xl: clamp(1.125rem, 1.4vw, 1.35rem);
   --text-lg: clamp(1rem, 1.1vw, 1.15rem);
   --text-base: clamp(0.875rem, 0.95vw, 1rem);
   --text-sm: clamp(0.75rem, 0.85vw, 0.875rem);
   --text-xs: clamp(0.65rem, 0.75vw, 0.75rem);
 
-
   /* FONT WEIGHTS — أوزان الخطوط */
-  --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 700;
   --font-weight-extrabold: 800;
-
 
   /* LINE HEIGHT — ارتفاع الأسطر */
   --leading-tight: 1.1;
@@ -80,304 +67,402 @@
   --leading-normal: 1.6;
   --leading-relaxed: 1.8;
 
-
   /* SPACING — المسافات والـ PADDING والـ GAP */
-  --spacing-section: clamp(4rem, 8vw, 8rem);
-  --spacing-section-sm: clamp(2.5rem, 5vw, 5rem);
-
-  --spacing-container: clamp(1rem, 5vw, 5rem);
-
-  --spacing-1: clamp(0.25rem, 0.3vw, 0.35rem);
   --spacing-2: clamp(0.5rem, 0.6vw, 0.65rem);
   --spacing-3: clamp(0.75rem, 0.9vw, 1rem);
   --spacing-4: clamp(1rem, 1.2vw, 1.25rem);
   --spacing-5: clamp(1.25rem, 1.5vw, 1.5rem);
   --spacing-6: clamp(1.5rem, 2vw, 2rem);
   --spacing-8: clamp(2rem, 3vw, 3rem);
-  --spacing-10: clamp(2.5rem, 4vw, 4rem);
-  --spacing-12: clamp(3rem, 5vw, 5rem);
-
 
   /* BORDER RADIUS — انحناءات الزوايا */
-  --radius-sm: 0.35rem;
   --radius-md: 0.65rem;
   --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
   --radius-full: 9999px;
 
-
   /* SHADOWS — الظلال */
-  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.04);
   --shadow-card: 0 10px 35px rgba(0, 0, 0, 0.06);
-  --shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.10);
-
+  --shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.1);
 
   /* TRANSITIONS — الحركات */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-
   --transition-fast: 200ms;
   --transition-normal: 350ms;
-  --transition-slow: 600ms;
 }
 
-
-/* =========================================================
+@layer base {
+  /* =========================================================
    03. GLOBAL RESET
 ========================================================= */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
     overflow-x: hidden;
-}
+  }
 
-body {
-  font-family: var(--font-english);
-  font-size: var(--text-base);
-  font-weight: 400;
-  line-height: var(--leading-normal);
+  body {
+    font-family: var(--font-english);
+    /* font-size: var(--text-base);
+    font-weight: 400;
+    line-height: var(--leading-normal); */
 
-  color: var(--color-text-primary);
-  background-color: var(--color-background);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 
-  overflow-x: hidden;
-}
+    overflow-x: hidden;
 
-img {
-  display: block;
-  max-width: 100%;
-}
+    padding-top: 140px;
+  }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+  img {
+    display: block;
+    max-width: 100%;
+  }
 
-button {
-  cursor: pointer;
-}
+  a,
+  button {
+    cursor: pointer;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    text-decoration: none;
+  }
 
-ul,
-ol {
-  list-style: none;
-}
+  ul,
+  ol {
+    list-style: none;
+  }
 
-
-/* =========================================================
+  /* =========================================================
    04. TYPOGRAPHY SYSTEM
 ========================================================= */
 
-/* جميع العناوين */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-english-heading);
-  font-weight: 500;
-  line-height: var(--leading-heading);
-  color: var(--color-text-primary);
+  /* جميع العناوين */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-english-heading);
+    /* font-weight: 800; */
+    line-height: var(--leading-heading);
+    color: var(--color-text-primary);
+  }
+
+  /* العنوان الأول */
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 800;
+  }
+
+  /* العنوان الثاني */
+  /* h2 {
+    font-size: var(--text-h2);
+  } */
+
+  /* العنوان الثالث */
+  /* h3 {
+    font-size: var(--text-h3);
+  } */
+
+  /* العنوان الرابع */
+  /* h4 {
+    font-size: var(--text-h4);
+  } */
+
+  /* الفقرات */
+  p {
+    font-family: var(--font-english);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
 }
 
-/* العنوان الأول */
-h1 {
-  font-size: var(--text-h1);
+@media (max-width: 650px) {
+  body {
+    padding-top: 96px;
+  }
 }
 
-/* العنوان الثاني */
-h2 {
-  font-size: var(--text-h2);
-}
-
-/* العنوان الثالث */
-h3 {
-  font-size: var(--text-h3);
-}
-
-/* العنوان الرابع */
-h4 {
-  font-size: var(--text-h4);
-}
-
-/* الفقرات */
-p {
-  font-family: var(--font-english);
-  font-size: var(--text-base);
-  font-weight: var(--font-weight-normal);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-secondary);
-}
-
-
-/* =========================================================
-   05. PRODUCT TYPOGRAPHY
-   تنسيقات أسماء المنتجات وأسعارها وأوصافها
-========================================================= */
-
-/* اسم المنتج */
-.product-title {
-  font-family: var(--font-english);
-  font-size: clamp(0.85rem, 1vw, 1rem);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.5;
-  color: var(--color-text-primary);
-}
-
-/* وصف المنتج */
-.product-description {
-  font-family: var(--font-english);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-normal);
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-}
-
-/* سعر المنتج */
-.product-price {
-  font-family: var(--font-english);
-  font-size: clamp(0.9rem, 1.1vw, 1.1rem);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
-}
-
-/* السعر القديم */
-.product-old-price {
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-normal);
-  color: var(--color-text-muted);
-  text-decoration: line-through;
-}
-
-
-/* =========================================================
-   06. LAYOUT SYSTEM
-========================================================= */
-
-/* الحاوية الرئيسية */
-.container {
-  width: min(100% - (var(--spacing-container) * 2), 1600px);
-  margin-inline: auto;
-}
-
-/* المسافة بين الأقسام */
-.section {
-  padding-block: var(--spacing-section);
-}
-
-/* الأقسام ذات المسافة الأصغر */
-.section-sm {
-  padding-block: var(--spacing-section-sm);
-}
-
-/* المسافة أسفل عنوان القسم */
-.section-heading {
-  margin-bottom: clamp(2rem, 4vw, 4rem);
-}
-
-
-/* =========================================================
+@layer components {
+  /* =========================================================
    07. BUTTON SYSTEM
 ========================================================= */
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-2);
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
 
-  min-height: 48px;
+    min-height: 48px;
 
-  padding: clamp(0.75rem, 1vw, 1rem)
-           clamp(1.25rem, 2vw, 2rem);
+    padding: clamp(0.75rem, 1vw, 1rem) clamp(1.25rem, 2vw, 2rem);
 
-  border: 1px solid transparent;
-  border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
 
-  font-family: var(--font-english);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-semibold);
+    font-family: var(--font-english);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
 
-  transition:
-    background-color var(--transition-normal) var(--ease-smooth),
-    color var(--transition-normal) var(--ease-smooth),
-    border-color var(--transition-normal) var(--ease-smooth),
-    transform var(--transition-normal) var(--ease-smooth);
-}
+    transition:
+      background-color var(--transition-normal) var(--ease-smooth),
+      color var(--transition-normal) var(--ease-smooth),
+      border-color var(--transition-normal) var(--ease-smooth),
+      transform var(--transition-normal) var(--ease-smooth);
+  }
 
-/* الزر الأساسي */
-.btn-primary {
-  color: var(--color-text-primary);
-  background-color: var(--color-brand);
-}
+  /* الزر الأساسي */
+  .btn-primary {
+    color: var(--color-text-primary);
+    background-color: var(--color-brand);
+  }
 
-.btn-primary:hover {
-  background-color: var(--color-brand-dark);
-  transform: translateY(-2px);
-}
+  .btn-primary:hover {
+    background-color: var(--color-brand-dark);
+    transform: translateY(-2px);
+  }
 
-/* الزر الثانوي */
-.btn-secondary {
-  color: var(--color-text-primary);
-  background-color: transparent;
-  border-color: var(--color-border-dark);
-}
+  /* ==============================
+   SNAPAHOLIC SHOP NOW BUTTON
+============================== */
+  .shop-now-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: var(--radius-full);
 
-.btn-secondary:hover {
-  border-color: var(--color-text-primary);
-}
+    min-width: 175px;
+    padding: 17px 30px;
 
+    background: #ffd000;
+    color: #111;
+    border: 1px solid #ffd000;
+    /* border-radius: 6px; */
 
-/* =========================================================
+    text-decoration: none;
+    overflow: hidden;
+
+    font-family: var(--font-english);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    box-shadow: 0 5px 15px rgba(255, 208, 0, 0.18);
+
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .shop-btn-icon {
+    position: relative;
+    z-index: 3;
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 1;
+    transform: none;
+  }
+
+  .shop-btn-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+
+    transform-origin: 55% 25%;
+  }
+  /* دائرة النقرة عند رأس الإصبع */
+  .shop-btn-icon::after {
+    content: "";
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    top: 1px;
+    right: 7px;
+
+    border: 2px solid #111;
+    border-radius: 50%;
+
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+  }
+
+  /* Hover */
+  @media (hover: hover) and (pointer: fine) {
+    .shop-now-btn {
+      background: #ffd000;
+      color: #111;
+      border-color: #ffd000;
+    }
+
+    .shop-now-btn:hover {
+      /* background: #ffe05a; */
+      transform: translateY(-3px);
+      box-shadow: 0 9px 24px rgba(255, 208, 0, 0.35);
+    }
+
+    /* حركة كبسة الإصبع */
+    .shop-now-btn:hover .shop-btn-icon img {
+      animation: snapFinger 0.55s ease-in-out;
+    }
+
+    /* موجة النقرة */
+    .shop-now-btn:hover .shop-btn-icon::after {
+      animation: snapRipple 0.65s 0.12s ease-out;
+    }
+
+    .shop-now-btn:hover .shop-btn-text {
+      transform: translateX(-3px);
+      transition: transform 0.3s ease;
+    }
+  }
+
+  /* حركة الإصبع */
+  @keyframes snapFinger {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+    }
+
+    30% {
+      transform: translateY(3px) scale(0.94);
+    }
+
+    55% {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    75% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* انتشار موجة النقرة */
+  @keyframes snapRipple {
+    0% {
+      opacity: 0.8;
+      transform: scale(0.3);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(3.5);
+    }
+  }
+
+  /* الزر الثانوي */
+  .btn-secondary {
+    color: var(--color-brand-dark);
+    background-color: transparent;
+    border-color: var(--color-brand-dark);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-brand);
+  }
+
+  /* الزر الأساسي */
+  /* .slide-fill-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px 32px;
+
+    background: transparent;
+    color: var(--color-brand-dark);
+    border: 1px solid var(--color-brand-dark);
+
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+
+    transition: color 0.5s ease;
+  } */
+
+  /* طبقة اللون */
+  /* .slide-fill-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: var(--color-brand-dark);
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+
+    z-index: -1;
+  } */
+
+  /* عند Hover */
+  /* .slide-fill-btn:hover::before {
+    transform: scaleX(1);
+  }
+
+  .slide-fill-btn:hover {
+    color: #111;
+  } */
+
+  /* =========================================================
    08. GLOBAL UTILITIES
 ========================================================= */
 
-/* ألوان النصوص */
-.text-muted {
-  color: var(--color-text-muted);
-}
+  /* ألوان النصوص */
+  .text-muted {
+    color: var(--color-text-muted);
+  }
 
-.text-secondary {
-  color: var(--color-text-secondary);
-}
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
 
-/* ألوان الخلفيات */
-.bg-soft {
-  background-color: var(--color-background-soft);
-}
+  /* ألوان الخلفيات */
+  .bg-soft {
+    background-color: var(--color-background-soft);
+  }
 
-.bg-cream {
-  background-color: var(--color-background-cream);
-}
+  .bg-cream {
+    background-color: var(--color-background-cream);
+  }
 
-.bg-dark {
-  background-color: var(--color-background-dark);
-  color: var(--color-text-light);
-}
+  .bg-dark {
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+  }
 
-/* انتقال سلس */
-.transition-smooth {
-  transition: all var(--transition-normal) var(--ease-smooth);
+  /* انتقال سلس */
+  .transition-smooth {
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
 }
-
 
 /* =========================================================
    09. ACCESSIBILITY

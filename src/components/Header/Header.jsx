@@ -1,23 +1,49 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import "./Header/Header.css";
+import "./Header.css";
 
 /*
   Hick's Law: القوائم المنسدلة فقط للتصنيفات التي لها تصنيفات فرعية حقيقية.
   Brands و Limited Editions روابط مباشرة بدون سهم.
 */
 const categories = [
-  { label: "Makeup", href: "#makeup", children: ["Face", "Eyes", "Lips", "Brushes & Tools"] },
-  { label: "Skincare", href: "#skincare", children: ["Cleansers", "Moisturizers", "Serums", "Sunscreen"] },
-  { label: "Haircare", href: "#haircare", children: ["Shampoo", "Conditioner", "Hair Masks", "Styling"] },
-  { label: "Perfume", href: "#perfume", children: ["Women", "Men", "Unisex", "Body Mists"] },
+  {
+    label: "Makeup",
+    href: "#makeup",
+    children: ["Face", "Eyes", "Lips", "Brushes & Tools"],
+  },
+  {
+    label: "Skincare",
+    href: "#skincare",
+    children: ["Cleansers", "Moisturizers", "Serums", "Sunscreen"],
+  },
+  {
+    label: "Haircare",
+    href: "#haircare",
+    children: ["Shampoo", "Conditioner", "Hair Masks", "Styling"],
+  },
+  {
+    label: "Perfume",
+    href: "#perfume",
+    children: ["Women", "Men", "Unisex", "Body Mists"],
+  },
   { label: "Brands", href: "#brands" },
   { label: "Limited Editions", href: "#limited-editions" },
 ];
 
-const popularSearches = ["Skincare", "Makeup", "Perfume", "Sunscreen", "Mascara", "Lip Gloss"];
+const popularSearches = [
+  "Skincare",
+  "Makeup",
+  "Perfume",
+  "Sunscreen",
+  "Mascara",
+  "Lip Gloss",
+];
 
 const slugify = (value) =>
-  value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 
 // كل تصنيف فرعي له رابطه الخاص بدل الإشارة لنفس الرابط
 const childHref = (category, child) => `${category.href}-${slugify(child)}`;
@@ -166,19 +192,27 @@ export default function Header({ cartCount = 0 }) {
 
   return (
     <>
-      <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
-        {/* Announcement bar: رسالة واحدة تجمع ميزتين تنافسيتين */}
-        <div className="announcement-bar">
-          <div className="announcement-content">
+      <header className={`site-header ${isScrolled ? "is-scrolled" : ""} `}>
+        <div className="announcement-bar ">
+          <div className="announcement-content ">
             <Icon name="truck" size={19} />
-            <span>$5 delivery &amp; cash on delivery across Lebanon · 100% authentic</span>
+            <span>
+              <span className="text-brand">5$</span> delivery &amp;{" "}
+              <span className="text-brand">cash on delivery</span> across
+              Lebanon &amp; <span className="text-brand">100%</span> authentic
+            </span>
           </div>
         </div>
 
         {/* Main header */}
-        <div className="header-main">
+        <div className="header-main ">
           <a href="/" className="header-logo" aria-label="Snapaholic Shop">
-            <img src="/Snapaholic Shop Glossy Logo.png" alt="Snapaholic Shop" />
+            <img
+              src="/snapaholic-logo.svg"
+              alt="Snapaholic Shop"
+              className="header-logo"
+            />
+            {""}
           </a>
 
           {/* Desktop search */}
@@ -235,7 +269,9 @@ export default function Header({ cartCount = 0 }) {
                       </button>
                     ))
                   ) : (
-                    <p className="no-suggestions">No matching categories found.</p>
+                    <p className="no-suggestions">
+                      No matching categories found.
+                    </p>
                   )}
                 </div>
               </>
@@ -285,6 +321,7 @@ export default function Header({ cartCount = 0 }) {
         </div>
 
         {/* Mobile search */}
+        {/* Mobile search */}
         <div className={`mobile-search-panel ${searchOpen ? "visible" : ""}`}>
           <form
             className="header-search"
@@ -296,7 +333,10 @@ export default function Header({ cartCount = 0 }) {
             <input
               type="search"
               value={searchValue}
-              onChange={(event) => setSearchValue(event.target.value)}
+              onChange={(event) => {
+                setSearchValue(event.target.value);
+                setSearchOpen(true);
+              }}
               placeholder="Search products, brands..."
               aria-label="Search products and brands"
             />
@@ -304,6 +344,41 @@ export default function Header({ cartCount = 0 }) {
               <Icon name="search" />
             </button>
           </form>
+
+          {searchOpen && (
+            <>
+              <button
+                type="button"
+                className="search-dismiss"
+                tabIndex={-1}
+                aria-label="Close search suggestions"
+                onClick={() => setSearchOpen(false)}
+              />
+
+              <div className="search-suggestions">
+                <p className="suggestions-heading">
+                  {searchValue.trim() ? "Suggestions" : "Popular searches"}
+                </p>
+
+                {suggestions.length ? (
+                  suggestions.map((item) => (
+                    <button
+                      type="button"
+                      key={item}
+                      className="suggestion-item"
+                      onClick={() => selectSuggestion(item)}
+                    >
+                      <Icon name="search" size={16} />
+                      <span>{item}</span>
+                      <Icon name="arrow" size={14} />
+                    </button>
+                  ))
+                ) : (
+                  <p className="no-suggestions">No matching categories found.</p>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Desktop navigation */}
@@ -348,11 +423,13 @@ export default function Header({ cartCount = 0 }) {
               <div key={category.label} className="nav-item">
                 <a href={category.href}>{category.label}</a>
               </div>
-            )
+            ),
           )}
 
           {/* Serial Position: Sale آخر عنصر */}
-          <a href="#sale" className="nav-sale">Sale</a>
+          <a href="#sale" className="nav-sale">
+            Sale
+          </a>
         </nav>
       </header>
 
@@ -388,7 +465,9 @@ export default function Header({ cartCount = 0 }) {
                   className="drawer-category-toggle"
                   onClick={() =>
                     setExpandedCategory(
-                      expandedCategory === category.label ? null : category.label
+                      expandedCategory === category.label
+                        ? null
+                        : category.label,
                     )
                   }
                   aria-expanded={expandedCategory === category.label}
@@ -425,7 +504,7 @@ export default function Header({ cartCount = 0 }) {
                   <span>{category.label}</span>
                 </a>
               </div>
-            )
+            ),
           )}
 
           {/* كان Sale غائباً عن قائمة الموبايل */}
@@ -441,9 +520,15 @@ export default function Header({ cartCount = 0 }) {
         </nav>
 
         <div className="drawer-quick-links">
-          <a href="#account" onClick={() => setDrawerOpen(false)}>My Account</a>
-          <a href="#wishlist" onClick={() => setDrawerOpen(false)}>My Wishlist</a>
-          <a href="#cart" onClick={() => setDrawerOpen(false)}>Shopping Bag</a>
+          <a href="#account" onClick={() => setDrawerOpen(false)}>
+            My Account
+          </a>
+          <a href="#wishlist" onClick={() => setDrawerOpen(false)}>
+            My Wishlist
+          </a>
+          <a href="#cart" onClick={() => setDrawerOpen(false)}>
+            Shopping Bag
+          </a>
         </div>
 
         <div className="drawer-footer">
