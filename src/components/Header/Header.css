@@ -243,7 +243,6 @@
 
 .header-icon:hover {
   background: var(--color-background-soft);
- 
 }
 
 .cart-count {
@@ -256,10 +255,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #111;
+  /* border: 1.5px solid #111; */
   border-radius: var(--radius-full);
   background: var(--color-brand);
-  color: #111;
+  color: var(--color-text-primary);
   font-family: var(--font-english);
   font-size: 11px;
   font-weight: 700;

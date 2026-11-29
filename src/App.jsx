@@ -1,10 +1,13 @@
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import LoadingScreen from "./components/LoadingScreen";
 import Header from "./components/Header/Header";
 import Home from "./components/Hero/Home";
+import ProductCarousel from "./components/products/ProductCarousel";
 const App = () => {
+  const [cartCount, setCartCount] = useState(0);
+
   useEffect(() => {
     AOS.init({
       duration: 800,
@@ -17,10 +20,13 @@ const App = () => {
   return (
     <>
       <LoadingScreen />
-      <Header cartCount={0} />
+      <Header cartCount={cartCount} />
 
       <main>
         <Home />
+        <ProductCarousel
+          onAddToBag={() => setCartCount((count) => count + 1)}
+        />
       </main>
     </>
   );

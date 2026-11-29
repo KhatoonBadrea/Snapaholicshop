@@ -386,6 +386,19 @@
     border-color: var(--color-brand);
   }
 
+  /* Browse Brands — مطابق لزر Quick View في بطاقات المنتجات */
+  .browse-brands-btn {
+    border: 1px solid var(--color-background-dark);
+    background: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  .browse-brands-btn:hover {
+    border-color: var(--color-background-dark);
+    background: var(--color-background-dark);
+    color: var(--color-text-light);
+  }
+
   /* الزر الأساسي */
   /* .slide-fill-btn {
     position: relative;
@@ -461,6 +474,312 @@
   /* انتقال سلس */
   .transition-smooth {
     transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  /* =========================================================
+   10. SHARED COMPONENTS
+   العناصر المشتركة بالمشروع
+========================================================= */
+
+  /* ==============================
+   SECTION SYSTEM
+============================== */
+
+  /* الحاوية الأساسية لجميع الأقسام */
+  .section-container {
+    @apply w-full px-5 py-8 md:px-8 lg:px-10;
+  }
+
+  /* رأس القسم */
+  .section-header {
+    @apply mb-5 flex items-end justify-between gap-4;
+  }
+
+  /* مجموعة عناوين القسم */
+  .section-heading {
+    @apply flex flex-col gap-1;
+  }
+
+  /* النص التعريفي الصغير */
+  .section-eyebrow {
+    @apply font-english text-xs font-semibold uppercase tracking-[2px] text-text-muted;
+  }
+
+  /* عنوان القسم */
+  .section-title {
+    @apply font-english-heading text-h3 font-semibold leading-heading text-text-primary;
+  }
+
+  /* وصف القسم */
+  .section-description {
+    @apply font-english text-base leading-normal text-text-secondary;
+  }
+
+  /* ==============================
+   CAROUSEL SYSTEM
+============================== */
+
+  /* الحاوية الرئيسية */
+  .carousel-container {
+    @apply relative w-full min-w-0;
+    padding-inline: 3rem;
+  }
+
+  /* شريط العناصر */
+  .carousel-track {
+    @apply flex items-stretch overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory;
+
+    gap: var(--carousel-gap, 14px);
+    cursor: grab;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .carousel-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  /* إخفاء Scrollbar */
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* العناصر داخل الكاروسيل */
+  .carousel-item {
+    @apply min-w-0 shrink-0 snap-start;
+
+    flex-basis: var(--carousel-item-width, 248px);
+  }
+
+  /* أزرار التنقل */
+  .carousel-arrow {
+    @apply absolute z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-text-primary opacity-0 shadow-md transition-all duration-300;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .carousel-arrow-previous {
+    left: 0.25rem;
+  }
+
+  .carousel-arrow-next {
+    right: 0.25rem;
+  }
+
+  .carousel-container:hover .carousel-arrow,
+  .carousel-container:focus-within .carousel-arrow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Hover للأسهم */
+  .carousel-arrow:hover {
+    @apply border-background-dark bg-background-dark text-text-light;
+  }
+
+  @media (max-width: 480px) {
+    .carousel-container {
+      padding-inline: 2.75rem;
+    }
+  }
+
+  /* ==============================
+   PRODUCT SYSTEM
+============================== */
+
+  /* بطاقة المنتج */
+  .product-card {
+    @apply relative min-w-0 overflow-hidden rounded-lg border border-border bg-background shadow-sm transition-all duration-300;
+  }
+
+  /* Hover البطاقة */
+  .product-card:hover {
+    @apply -translate-y-1 shadow-card;
+  }
+
+  /* منطقة الصورة */
+  .product-image-wrapper {
+    @apply relative flex h-[235px] items-center justify-center overflow-hidden bg-background p-3;
+  }
+
+  /* صورة المنتج */
+  .product-image {
+    @apply h-full w-full object-contain transition-transform duration-500;
+  }
+
+  /* تكبير الصورة */
+  .product-card:hover .product-image {
+    transform: scale(1.07);
+  }
+
+  /* معلومات المنتج */
+  .product-info {
+    @apply flex flex-col gap-1 p-4;
+  }
+
+  /* اسم البراند */
+  .product-brand {
+    @apply font-english text-sm font-semibold text-text-primary;
+  }
+
+  /* اسم المنتج */
+  .product-name {
+    @apply line-clamp-2 min-h-[42px] font-english text-sm leading-normal text-text-secondary;
+  }
+
+  /* السعر */
+  .product-price {
+    @apply font-english text-lg font-bold text-text-primary;
+  }
+
+  /* السعر المخفض */
+  .product-price-sale {
+    @apply text-sale;
+  }
+
+  /* السعر القديم */
+  .product-old-price {
+    @apply font-english text-sm text-text-muted line-through;
+  }
+
+  /* التقييم */
+  .product-rating {
+    @apply mt-2 flex items-center gap-2;
+  }
+
+  /* النجوم */
+  .product-rating-stars {
+    @apply whitespace-nowrap text-lg tracking-tight text-text-primary;
+  }
+
+  /* عدد التقييمات */
+  .product-rating-count {
+    @apply font-english text-xs text-text-secondary;
+  }
+
+  /* شارات المنتج */
+  .product-badge {
+    @apply rounded-sm bg-background-dark px-2 py-1 font-english text-[10px] font-bold uppercase text-text-light;
+  }
+
+  .product-badge-sale {
+    background-color: var(--color-sale);
+    border-radius: var(--radius-full);
+  }
+
+  /* ==============================
+   PRODUCT HOVER ACTIONS
+============================== */
+
+  /* حاوية الأزرار */
+  .product-hover-actions {
+    @apply absolute inset-x-3 bottom-3 z-10 flex translate-y-3 items-center gap-2 opacity-0 invisible transition-all duration-300;
+  }
+
+  /* إظهار الأزرار */
+  .product-card:hover .product-hover-actions,
+  .product-card:focus-within .product-hover-actions {
+    @apply translate-y-0 opacity-100 visible ;
+  }
+
+  /* الزر المشترك */
+  .product-action-btn {
+    @apply flex min-h-10 flex-1 items-center justify-center border border-background-dark px-2 font-english text-xs font-semibold transition-all duration-300;
+  }
+
+  /* Quick View */
+  .product-action-secondary {
+    @apply bg-background text-text-primary;
+  }
+
+  /* .product-action-secondary:hover {
+    @apply bg-background-dark text-text-light;
+  } */
+
+  /* Add To Bag */
+  .product-action-primary {
+    border: none;
+    @apply bg-brand text-text-primary;
+  }
+
+  .product-action-primary:hover {
+    @apply bg-brand-dark;
+  }
+
+  /* Wishlist */
+  .product-action-wishlist {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center border-none bg-background text-text-primary;
+  }
+
+  .product-action-btn,
+  .product-action-wishlist {
+    border-radius: var(--radius-full);
+  }
+
+  .product-action-wishlist:hover {
+    @apply bg-background-cream text-brand-dark;
+  }
+
+  .product-action-wishlist.is-active {
+    color: var(--color-brand);
+  }
+
+  /* ==============================
+   SKELETON SYSTEM
+============================== */
+
+  /* الشكل الأساسي */
+  .skeleton {
+    @apply relative shrink-0 overflow-hidden rounded-md bg-border-light;
+  }
+
+  /* طبقة اللمعان */
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.5s infinite;
+  }
+
+  /* حركة اللمعان */
+  @keyframes skeleton-shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Skeleton خاص بالمنتجات */
+  .product-skeleton-card {
+    @apply min-w-0 shrink-0 overflow-hidden rounded-lg border border-border bg-background p-2;
+  }
+
+  /* معلومات Skeleton */
+  .product-skeleton-info {
+    @apply flex flex-col gap-3 p-2 pt-4;
+  }
+
+  /* احترام إعدادات تقليل الحركة */
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+      animation: none;
+    }
+  }
+
+  /* الأجهزة اللمسية */
+  @media (hover: none) {
+    .product-hover-actions {
+      @apply visible translate-y-0 opacity-100;
+    }
   }
 }
 

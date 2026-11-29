@@ -60,7 +60,7 @@ export default function Hero({
               <span className="shop-btn-ripple"></span>
               <span className="shop-btn-speed"></span>
             </a>
-            <a href="#brands" className="btn btn-secondary">
+            <a href="#brands" className="btn browse-brands-btn">
               Browse brands
             </a>
           </div>

@@ -301,12 +301,9 @@ export default function Header({ cartCount = 0 }) {
               aria-label={`Shopping bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
             >
               <Icon name="bag" />
-              {/* يظهر الرقم فقط عند وجود منتجات؛ key يعيد تشغيل حركة النبضة مع كل إضافة */}
-              {cartCount > 0 && (
-                <span key={cartCount} className="cart-count" aria-hidden="true">
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              )}
+              <span key={cartCount} className="cart-count" aria-hidden="true">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
             </button>
 
             <button
