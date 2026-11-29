@@ -245,6 +245,122 @@
   background: var(--color-background-soft);
 }
 
+.ai-chat-menu {
+  position: relative;
+}
+
+.ai-chat-button {
+  color: var(--color-brand-dark);
+}
+
+.ai-chat-button::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  bottom: 5px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #d84f83;
+}
+
+.ai-chat-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -8px;
+  z-index: 60;
+  width: 270px;
+  padding: 14px 14px 10px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--transition-fast) ease,
+    transform var(--transition-fast) ease,
+    visibility var(--transition-fast) ease;
+}
+
+.ai-chat-menu:hover .ai-chat-dropdown,
+.ai-chat-menu:focus-within .ai-chat-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ai-chat-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.ai-chat-heading-icon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: #171717;
+}
+
+.ai-chat-heading div {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.ai-chat-heading strong {
+  font-size: 13px;
+}
+
+.ai-chat-heading span {
+  color: var(--color-text-secondary);
+}
+
+.ai-chat-start {
+  width: 100%;
+  min-height: 38px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-brand);
+  color: #171717;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ai-chat-prompts {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+.ai-chat-prompts strong {
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.ai-chat-prompts button {
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  font-size: 11.5px;
+}
+
+.ai-chat-prompts button:hover {
+  color: var(--color-brand-dark);
+}
+
 .cart-count {
   position: absolute;
   top: 3px;

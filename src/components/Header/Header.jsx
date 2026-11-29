@@ -77,6 +77,12 @@ function Icon({ name, size = 22 }) {
     heart: (
       <path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
     ),
+    sparkle: (
+      <>
+        <path d="m12 2 1.6 5.1a5 5 0 0 0 3.3 3.3L22 12l-5.1 1.6a5 5 0 0 0-3.3 3.3L12 22l-1.6-5.1a5 5 0 0 0-3.3-3.3L2 12l5.1-1.6a5 5 0 0 0 3.3-3.3L12 2Z" />
+        <circle cx="19" cy="5" r="1.5" />
+      </>
+    ),
     bag: (
       <>
         <path d="M5 8h14l1 13H4L5 8Z" />
@@ -291,6 +297,48 @@ export default function Header({ cartCount = 0 }) {
             <button className="header-icon" aria-label="My account">
               <Icon name="user" />
             </button>
+
+            <div className="ai-chat-menu">
+              <button
+                className="header-icon ai-chat-button"
+                aria-label="AI Beauty Chat"
+                aria-haspopup="menu"
+              >
+                <Icon name="sparkle" />
+              </button>
+
+              <div className="ai-chat-dropdown" role="menu">
+                <div className="ai-chat-heading">
+                  <span className="ai-chat-heading-icon">
+                    <Icon name="sparkle" size={16} />
+                  </span>
+                  <div>
+                    <strong>AI Beauty</strong>
+                    <span>Chat Bot</span>
+                  </div>
+                </div>
+
+                <button type="button" className="ai-chat-start" role="menuitem">
+                  Start a Chat
+                </button>
+
+                <div className="ai-chat-prompts">
+                  <strong>Try Asking</strong>
+                  <button type="button" role="menuitem">
+                    Best-selling shampoos and conditioners
+                  </button>
+                  <button type="button" role="menuitem">
+                    Best long-lasting perfumes
+                  </button>
+                  <button type="button" role="menuitem">
+                    Moisturizer for oily, acne-prone skin
+                  </button>
+                  <button type="button" role="menuitem">
+                    Body lotion for dry skin
+                  </button>
+                </div>
+              </div>
+            </div>
 
             <button className="header-icon" aria-label="Wishlist">
               <Icon name="heart" />
