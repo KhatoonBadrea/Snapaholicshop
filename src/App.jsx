@@ -6,6 +6,7 @@ import Header from "./components/Header/Header";
 import Home from "./components/Hero/Home";
 import ProductCarousel from "./components/products/ProductCarousel";
 import CategoryCarousel from "./components/categories/CategoryCarousel";
+import ProductTabs from "./components/products/ProductTabs";
 const App = () => {
   const [cartCount, setCartCount] = useState(0);
 
@@ -28,7 +29,8 @@ const App = () => {
         <ProductCarousel
           onAddToBag={() => setCartCount((count) => count + 1)}
         />
-            <CategoryCarousel />
+        <CategoryCarousel />
+        <ProductTabs />
       </main>
     </>
   );

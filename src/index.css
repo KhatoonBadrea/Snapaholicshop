@@ -489,6 +489,13 @@
     @apply mb-5 flex items-end justify-between gap-4;
   }
 
+  .product-tabs-header {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
   /* مجموعة عناوين القسم */
   .section-heading {
     @apply flex flex-col gap-1;
