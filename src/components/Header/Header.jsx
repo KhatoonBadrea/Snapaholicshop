@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import Container from "../Hero/Container";
 import "./Header.css";
 
 /*
@@ -211,7 +212,7 @@ export default function Header({ cartCount = 0 }) {
         </div>
 
         {/* Main header */}
-        <div className="header-main ">
+        <Container className="header-main">
           <a href="/" className="header-logo" aria-label="Snapaholic Shop">
             <img
               src="/snapaholic-logo.svg"
@@ -305,6 +306,7 @@ export default function Header({ cartCount = 0 }) {
                 aria-haspopup="menu"
               >
                 <Icon name="sparkle" />
+                <span className="ai-chat-label">AI Beauty</span>
               </button>
 
               <div className="ai-chat-dropdown" role="menu">
@@ -345,13 +347,15 @@ export default function Header({ cartCount = 0 }) {
             </button>
 
             <button
-              className="header-icon bag-icon"
+              className="header-icon bag-icon ml-2"
               aria-label={`Shopping bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
             >
               <Icon name="bag" />
-              <span key={cartCount} className="cart-count" aria-hidden="true">
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
+              {cartCount > 0 && (
+                <span key={cartCount} className="cart-count" aria-hidden="true">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
             </button>
 
             <button
@@ -363,7 +367,7 @@ export default function Header({ cartCount = 0 }) {
               <Icon name="menu" size={25} />
             </button>
           </div>
-        </div>
+        </Container>
 
         {/* Mobile search */}
         {/* Mobile search */}
@@ -552,7 +556,6 @@ export default function Header({ cartCount = 0 }) {
             ),
           )}
 
-          {/* كان Sale غائباً عن قائمة الموبايل */}
           <div className="drawer-category">
             <a
               href="#sale"

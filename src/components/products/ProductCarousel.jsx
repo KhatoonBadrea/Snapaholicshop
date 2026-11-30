@@ -5,11 +5,12 @@ import CarouselSection from "../shared/carousel/CarouselSection";
 import CarouselSkeleton from "../shared/skeleton/CarouselSkeleton";
 import ProductSkeleton from "../shared/skeleton/ProductSkeleton";
 import ProductCard from "./ProductCard";
+import Container from "../Hero/Container";
 
 function ProductCarousel({
   title = "Chosen For You",
   subtitle = "Discover products selected for your beauty routine",
-  eyebrow = "PERSONALIZED FOR YOU",
+  eyebrow = "",
   count = 5,
   itemWidth = 248,
   gap = 14,
@@ -43,9 +44,11 @@ function ProductCarousel({
   if (!products || products.length === 0) {
     return (
       <section className="section-container">
-        <p className="text-center">
-          No products available.
-        </p>
+        <Container>
+          <p className="text-center">
+            No products available.
+          </p>
+        </Container>
       </section>
     );
   }

@@ -1,32 +1,23 @@
 // أزرار التفاعل مع المنتج
 function ProductHoverActions({
-  onQuickView,
   onAddToBag,
   onWishlist,
   isWishlisted,
 }) {
   return (
-    <div className="product-hover-actions">
+    <>
+      <div className="product-hover-actions">
+        {/* إضافة للسلة */}
+        <button
+          type="button"
+          className="product-action-btn product-action-primary"
+          onClick={onAddToBag}
+        >
+          Add to Bag
+        </button>
+      </div>
 
-      {/* عرض تفاصيل المنتج */}
-      <button
-        type="button"
-        className="product-action-btn product-action-secondary"
-        onClick={onQuickView}
-      >
-        Quick View
-      </button>
-
-      {/* إضافة للسلة */}
-      <button
-        type="button"
-        className="product-action-btn product-action-primary"
-        onClick={onAddToBag}
-      >
-        Add to Bag
-      </button>
-
-      {/* المفضلة */}
+      {/* المفضلة - أعلى يمين البطاقة */}
       <button
         type="button"
         className={`product-action-wishlist${isWishlisted ? " is-active" : ""}`}
@@ -48,8 +39,7 @@ function ProductHoverActions({
           <path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
         </svg>
       </button>
-
-    </div>
+    </>
   );
 }
 

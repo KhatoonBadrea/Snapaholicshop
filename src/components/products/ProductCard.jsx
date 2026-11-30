@@ -1,14 +1,17 @@
 import { useState } from "react";
 import ProductHoverActions from "../shared/ProductHoverActions";
 
+const slugify = (value) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 // بطاقة المنتج
 function ProductCard({ product, onAddToBag }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
-
-  // عرض تفاصيل المنتج
-  const handleQuickView = () => {
-    console.log("Quick View:", product.name);
-  };
+  const productHref = `/products/${product.id}/${product.slug || slugify(product.name)}`;
 
   // إضافة للسلة
   const handleAddToBag = () => {
@@ -24,6 +27,11 @@ function ProductCard({ product, onAddToBag }) {
 
   return (
     <article className="product-card group">
+      <a
+        href={productHref}
+        className="product-card-hit-link"
+        aria-label={`View ${product.brand} ${product.name}`}
+      />
 
       {/* مساحة الصورة */}
       <div className="product-image-wrapper">
@@ -52,7 +60,6 @@ function ProductCard({ product, onAddToBag }) {
 
         {/* أزرار الهوفر */}
         <ProductHoverActions
-          onQuickView={handleQuickView}
           onAddToBag={handleAddToBag}
           onWishlist={handleWishlist}
           isWishlisted={isWishlisted}

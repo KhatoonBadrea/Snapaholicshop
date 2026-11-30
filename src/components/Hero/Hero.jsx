@@ -34,8 +34,7 @@ export default function Hero({
             data-aos="fade-right"
             className="text-balance italic font-english-heading text-h1 font-weight-extrabold "
           >
-            YOUR <span className="text-brand-primary">BEAUTY</span> OBSESSION{" "}
-            <span className="text-brand-primary">STARTS </span> HERE{" "}
+            YOUR BEAUTY STARTS HERE
           </h1>
 
           <p
@@ -48,7 +47,7 @@ export default function Hero({
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="/shop"
-              data-aos="fade-up"
+              // data-aos="fade-up"
               className="shop-now-btn  hover:brightness-125"
             >
               <span className="shop-btn-text">SHOP NOW</span>

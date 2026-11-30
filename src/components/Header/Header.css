@@ -54,7 +54,7 @@
 ========================================================= */
 
 .header-main {
-  width: min(100% - 60px, 1450px);
+  width: 100%;
   min-height: 68px;
   margin-inline: auto;
   padding-block: 8px;
@@ -250,10 +250,23 @@
 }
 
 .ai-chat-button {
+  width: auto;
+  padding-inline: 8px;
+  gap: 5px;
+  display: flex;
   color: var(--color-brand-dark);
 }
 
-.ai-chat-button::after {
+.ai-chat-label {
+  white-space: nowrap;
+  font-family: var(--font-english);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--color-text-primary);
+}
+
+/* .ai-chat-button::after {
   content: "";
   position: absolute;
   right: 7px;
@@ -263,7 +276,7 @@
   border: 1.5px solid #fff;
   border-radius: 50%;
   background: #d84f83;
-}
+} */
 
 .ai-chat-dropdown {
   position: absolute;
@@ -363,21 +376,24 @@
 
 .cart-count {
   position: absolute;
-  top: 3px;
-  right: 1px;
-  min-width: 18px;
-  height: 18px;
-  padding-inline: 4px;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* border: 1.5px solid #111; */
   border-radius: var(--radius-full);
+  border: 2px solid #fff;
   background: var(--color-brand);
   color: var(--color-text-primary);
   font-family: var(--font-english);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
   animation: cartPop 350ms var(--ease-smooth);
 }
 
@@ -562,7 +578,7 @@
 
 .mega-menu-links a {
   padding: 11px 0;
-  font-size: 12px;
+  font-size: 16px;
   color: var(--color-text-secondary);
   transition:
     color var(--transition-fast) ease,
@@ -822,7 +838,7 @@
 
 @media (max-width: 900px) {
   .header-main {
-    width: calc(100% - 36px);
+    width: 100%;
     grid-template-columns: minmax(145px, 180px) minmax(180px, 1fr) auto;
     gap: 18px;
   }
@@ -844,6 +860,12 @@
   }
 }
 
+@media (min-width: 901px) {
+  .cart-count {
+    right: -3px;
+  }
+}
+
 .mobile-search-panel {
   position: relative;
 }
@@ -860,6 +882,15 @@
 ========================================================= */
 
 @media (max-width: 650px) {
+  .ai-chat-label {
+    display: none;
+  }
+
+  .ai-chat-button {
+    width: 40px;
+    padding-inline: 0;
+  }
+
   .mobile-search-panel.visible {
     display: block;
   }
@@ -880,7 +911,7 @@
   }
 
   .header-main {
-    width: calc(100% - 26px);
+    width: 100%;
     min-height: 65px;
     grid-template-columns: minmax(100px, 1fr) auto;
     gap: 10px;
@@ -946,7 +977,7 @@
 
 @media (max-width: 380px) {
   .header-main {
-    width: calc(100% - 18px);
+    width: 100%;
   }
 
   .header-logo img {

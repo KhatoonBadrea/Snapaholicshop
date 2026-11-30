@@ -393,12 +393,7 @@
     color: var(--color-text-primary);
   }
 
-  .browse-brands-btn:hover {
-    border-color: var(--color-background-dark);
-    background: var(--color-background-dark);
-    color: var(--color-text-light);
-  }
-
+ 
   /* الزر الأساسي */
   /* .slide-fill-btn {
     position: relative;
@@ -486,7 +481,7 @@
 
   /* الحاوية الأساسية لجميع الأقسام */
   .section-container {
-    @apply w-full px-5 py-8 md:px-8 lg:px-10;
+    @apply w-full py-8;
   }
 
   /* رأس القسم */
@@ -521,7 +516,6 @@
   /* الحاوية الرئيسية */
   .carousel-container {
     @apply relative w-full min-w-0;
-    padding-inline: 3rem;
   }
 
   /* شريط العناصر */
@@ -555,10 +549,20 @@
 
   /* أزرار التنقل */
   .carousel-arrow {
-    @apply absolute z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-text-primary opacity-0 shadow-md transition-all duration-300;
+    @apply absolute z-10 flex h-9 w-9 items-center justify-center rounded-full border-0 bg-[#454545] text-white opacity-0 shadow-md transition-all duration-300;
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
+  }
+
+  .carousel-arrow svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
   }
 
   .carousel-arrow-previous {
@@ -577,14 +581,9 @@
 
   /* Hover للأسهم */
   .carousel-arrow:hover {
-    @apply border-background-dark bg-background-dark text-text-light;
+    background-color: #222;
   }
 
-  @media (max-width: 480px) {
-    .carousel-container {
-      padding-inline: 2.75rem;
-    }
-  }
 
   /* ==============================
    PRODUCT SYSTEM
@@ -593,6 +592,11 @@
   /* بطاقة المنتج */
   .product-card {
     @apply relative min-w-0 overflow-hidden rounded-lg border border-border bg-background shadow-sm transition-all duration-300;
+  }
+
+  .product-card-hit-link {
+    @apply absolute inset-0 z-[1];
+    cursor: pointer;
   }
 
   /* Hover البطاقة */
@@ -711,7 +715,7 @@
 
   /* Wishlist */
   .product-action-wishlist {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center border-none bg-background text-text-primary;
+    @apply absolute right-2 top-2 z-20 flex h-8 w-8 shrink-0 items-center justify-center border border-border bg-background text-text-primary transition-all duration-300;
   }
 
   .product-action-btn,
@@ -720,11 +724,14 @@
   }
 
   .product-action-wishlist:hover {
-    @apply bg-background-cream text-brand-dark;
+    /* border-color: var(--color-sale); */
+    color: var(--color-sale);
   }
 
   .product-action-wishlist.is-active {
-    color: var(--color-brand);
+    /* border-color: var(--color-sale); */
+    /* background-color: var(--color-sale); */
+    color: var(--color-sale);
   }
 
   /* ==============================
@@ -776,9 +783,18 @@
   }
 
   /* الأجهزة اللمسية */
-  @media (hover: none) {
+  @media (hover: none), (max-width: 900px) {
     .product-hover-actions {
       @apply visible translate-y-0 opacity-100;
+    }
+
+    .carousel-arrow {
+      top: 50%;
+      bottom: auto;
+      z-index: 30;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%);
     }
   }
 }

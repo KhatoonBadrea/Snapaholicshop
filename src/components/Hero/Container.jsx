@@ -6,7 +6,7 @@
 export default function Container({ as: Tag = "div", className = "", children, ...props }) {
   return (
     <Tag
-      className={`mx-auto w-[min(100%_-_26px,1450px)] min-[651px]:w-[min(100%_-_36px,1450px)] min-[901px]:w-[min(100%_-_60px,1450px)] ${className}`}
+      className={`mx-auto w-[min(100%_-_18px,1450px)] min-[381px]:w-[min(100%_-_26px,1450px)] min-[651px]:w-[min(100%_-_36px,1450px)] min-[901px]:w-[min(100%_-_60px,1450px)] ${className}`}
       {...props}
     >
       {children}

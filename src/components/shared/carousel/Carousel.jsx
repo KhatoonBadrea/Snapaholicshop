@@ -91,7 +91,9 @@ function Carousel({
             className="carousel-arrow carousel-arrow-previous"
             aria-label="Previous items"
           >
-            &#8592;
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m14 7-5 5 5 5" />
+            </svg>
           </button>
 
           <button
@@ -100,7 +102,9 @@ function Carousel({
             className="carousel-arrow carousel-arrow-next"
             aria-label="Next items"
           >
-            &#8594;
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m10 7 5 5-5 5" />
+            </svg>
           </button>
         </>
       )}
