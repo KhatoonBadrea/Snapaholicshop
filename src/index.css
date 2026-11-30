@@ -549,15 +549,15 @@
 
   /* أزرار التنقل */
   .carousel-arrow {
-    @apply absolute z-10 flex h-9 w-9 items-center justify-center rounded-full border-0 bg-[#454545] text-white opacity-0 shadow-md transition-all duration-300;
+    @apply absolute z-10 flex h-11 w-11 items-center justify-center rounded-full border-0 bg-[#454545] text-white opacity-0 shadow-md transition-all duration-300;
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
   }
 
   .carousel-arrow svg {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: #fff;
     stroke-width: 1.8;
@@ -592,6 +592,10 @@
   /* بطاقة المنتج */
   .product-card {
     @apply relative min-w-0 overflow-hidden rounded-lg border border-border bg-background shadow-sm transition-all duration-300;
+  }
+
+  .category-card-anchor {
+    scroll-margin-top: 150px;
   }
 
   .product-card-hit-link {
@@ -779,6 +783,12 @@
   @media (prefers-reduced-motion: reduce) {
     .skeleton::after {
       animation: none;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .category-card-anchor {
+      scroll-margin-top: 100px;
     }
   }
 
