@@ -70,7 +70,16 @@
 
 /* Logo */
 
+.header-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .header-logo {
+  min-width: 0;
+  flex: 1;
   display: flex;
   align-items: center;
 }
@@ -655,7 +664,7 @@
 .menu-drawer {
   position: fixed;
   top: 0;
-  right: 0;
+  left: 0;
   z-index: 1200;
   width: min(390px, 88vw);
   height: 100dvh;
@@ -664,8 +673,8 @@
   flex-direction: column;
   overflow-y: auto;
   background: #fff;
-  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.08);
-  transform: translateX(105%);
+  box-shadow: 15px 0 50px rgba(0, 0, 0, 0.08);
+  transform: translateX(-105%);
   visibility: hidden;
   transition:
     transform 450ms var(--ease-smooth),

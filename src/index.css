@@ -247,13 +247,14 @@
     justify-content: center;
     gap: 12px;
     border-radius: var(--radius-full);
+    border: 1px solid black;
 
     min-width: 175px;
     padding: 17px 30px;
 
     background: #ffd000;
     color: #111;
-    border: 1px solid #ffd000;
+    /* border: 1px solid #ffd000; */
     /* border-radius: 6px; */
 
     text-decoration: none;
@@ -317,7 +318,7 @@
     .shop-now-btn {
       background: #ffd000;
       color: #111;
-      border-color: #ffd000;
+      border: 1px solid black;
     }
 
     .shop-now-btn:hover {
@@ -393,7 +394,6 @@
     color: var(--color-text-primary);
   }
 
- 
   /* الزر الأساسي */
   /* .slide-fill-btn {
     position: relative;
@@ -591,7 +591,6 @@
     background-color: #222;
   }
 
-
   /* ==============================
    PRODUCT SYSTEM
 ============================== */
@@ -697,7 +696,7 @@
   /* إظهار الأزرار */
   .product-card:hover .product-hover-actions,
   .product-card:focus-within .product-hover-actions {
-    @apply translate-y-0 opacity-100 visible ;
+    @apply translate-y-0 opacity-100 visible;
   }
 
   /* الزر المشترك */

@@ -7,6 +7,7 @@ import Home from "./components/Hero/Home";
 import ProductCarousel from "./components/products/ProductCarousel";
 import CategoryCarousel from "./components/categories/CategoryCarousel";
 import ProductTabs from "./components/products/ProductTabs";
+import BrandsSection from "./components/brands/BrandsSection";
 const App = () => {
   const [cartCount, setCartCount] = useState(0);
 
@@ -31,6 +32,7 @@ const App = () => {
         />
         <CategoryCarousel />
         <ProductTabs />
+              <BrandsSection />
       </main>
     </>
   );

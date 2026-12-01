@@ -1,3 +1,10 @@
+import makeup from "../assets/categories/lipstick.png";
+import skincare from "../assets/categories/vaseline.png";
+import haircare from "../assets/categories/shampoo.webp";
+import perfume from "../assets/categories/perf.webp";
+import BathBody from "../assets/categories/body.webp";
+import BeautyTools from "../assets/categories/Beauty Tools.webp";
+
 // بيانات التصنيفات
 const categories = [
   {
@@ -5,7 +12,7 @@ const categories = [
     anchorId: "makeup",
     name: "Makeup",
     description: "Everything for your perfect look",
-    image: "/images/categories/makeup.jpg",
+    image: makeup,
     itemCount: "120+ Products",
   },
   {
@@ -13,7 +20,7 @@ const categories = [
     anchorId: "skincare",
     name: "Skincare",
     description: "Care that makes you glow",
-    image: "/images/categories/skincare.jpg",
+    image: skincare,
     itemCount: "85+ Products",
   },
   {
@@ -21,7 +28,7 @@ const categories = [
     anchorId: "haircare",
     name: "Haircare",
     description: "Love your hair every day",
-    image: "/images/categories/haircare.jpg",
+    image: haircare,
     itemCount: "60+ Products",
   },
   {
@@ -29,21 +36,21 @@ const categories = [
     anchorId: "perfume",
     name: "Fragrance",
     description: "Find your signature scent",
-    image: "/images/categories/fragrance.jpg",
+    image: perfume,
     itemCount: "45+ Products",
   },
   {
     id: 5,
     name: "Bath & Body",
     description: "A little care for yourself",
-    image: "/images/categories/body.png",
+    image: BathBody,
     itemCount: "",
   },
   {
     id: 6,
     name: "Beauty Tools",
     description: "Tools for your beauty routine",
-    image: "/images/categories/tools.jpg",
+    image: BeautyTools,
     itemCount: "30+ Products",
   },
 ];

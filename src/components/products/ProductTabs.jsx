@@ -58,11 +58,13 @@ function ProductTabs({ tabs = defaultTabs, count = 4 }) {
               onClick={() => setActiveTab(tab.id)}
               className={`
                 rounded-full px-6 py-3
-                text-sm font-medium
+                font-english text-[13px] font-semibold
                 transition-all duration-300
                 ${
                   isActive
-                    ? "bg-neutral-900 text-white shadow-md"
+                    ? tab.id === "on-sale"
+                      ? "bg-[#e11d48] text-white shadow-md"
+                      : "bg-neutral-900 text-white shadow-md"
                     : "bg-transparent text-neutral-600 hover:bg-white/70"
                 }
               `}

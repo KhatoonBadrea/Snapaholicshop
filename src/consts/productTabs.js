@@ -7,7 +7,7 @@ export const productTabs = [
     label: "Best Sellers",
     eyebrow: "CUSTOMER FAVORITES",
     description: "Discover the beauty essentials everyone loves.",
-    background: "bg-[#fbf1c3]",
+    background: "bg-[#fff]",
     products: products.filter((product) => [1, 4, 5, 8].includes(product.id)),
   },
   {
@@ -15,7 +15,7 @@ export const productTabs = [
     label: "New Arrivals",
     eyebrow: "JUST LANDED",
     description: "Meet the latest additions to your beauty routine.",
-    background: "bg-[#F3F4F6]",
+    background: "bg-[#fbf1c3]",
     products: products.filter((product) => [2, 3, 6, 7].includes(product.id)),
   },
   {

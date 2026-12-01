@@ -213,14 +213,24 @@ export default function Header({ cartCount = 0 }) {
 
         {/* Main header */}
         <Container className="header-main">
-          <a href="/" className="header-logo" aria-label="Snapaholic Shop">
-            <img
-              src="/snapaholic-logo.svg"
-              alt="Snapaholic Shop"
-              className="header-logo"
-            />
-            {""}
-          </a>
+          <div className="header-brand">
+            <button
+              className="header-menu-button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={drawerOpen}
+            >
+              <Icon name="menu" size={25} />
+            </button>
+            <a href="/" className="header-logo" aria-label="Snapaholic Shop">
+              <img
+                src="/snapaholic-logo.svg"
+                alt="Snapaholic Shop"
+                className="header-logo"
+              />
+              {""}
+            </a>
+          </div>
 
           {/* Desktop search */}
           <div className="search-wrapper desktop-search">
@@ -356,15 +366,6 @@ export default function Header({ cartCount = 0 }) {
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
-            </button>
-
-            <button
-              className="header-menu-button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={drawerOpen}
-            >
-              <Icon name="menu" size={25} />
             </button>
           </div>
         </Container>

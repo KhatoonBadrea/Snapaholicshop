@@ -17,17 +17,17 @@ function CategoryCard({ category, onClick }) {
         />
 
         {/* طبقة تدرج لتحسين ظهور النص */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black from-20% via-black/70 via-50% to-transparent to-100% opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
         {/* محتوى البطاقة */}
         <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-          <span className="mb-2 block text-xs tracking-wider text-white/80">
+          {/* <span className="mb-2 block text-xs tracking-wider text-white/80">
             {category.itemCount}
-          </span>
+          </span> */}
 
-          <h3 className="font-serif text-2xl font-medium">{category.name}</h3>
+          <h3 className="font-serif text-2xl  text-white font-medium">{category.name}</h3>
 
-          <p className="mt-1 text-sm text-white/85">{category.description}</p>
+          {/* <p className="mt-1 text-sm text-white/85">{category.description}</p> */}
 
           {/* رابط بصري يظهر عند Hover */}
           <a className="mt-4 inline-flex items-center gap-2 text-sm font-medium">
