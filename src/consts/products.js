@@ -6,6 +6,11 @@ import Height from "../assets/M_img/Height.png";
 import Maskara from "../assets/M_img/Maskara.png";
 import NarsBowder from "../assets/M_img/NarsBowder.png";
 import sheglamBlush from "../assets/M_img/sheglamBlush.png";
+import HidaBlusher from "../assets/M_img/HidaBlusher.png";
+import aloevera from "../assets/8k/aloevera.png";
+import cerave from "../assets/8k/cerave.png";
+import dovepowdersoft from "../assets/8k/dovepowdersoft.png";
+import niveasoft from "../assets/8k/niveasoft.png";
 
 const products = [
   {
@@ -17,7 +22,8 @@ const products = [
     oldPrice: null,
     rating: 4.8,
     reviews: "2.4K",
-    badges: [],
+    badges: ["Best"],
+    showInChosenForYou: true,
   },
   {
     id: 2,
@@ -28,7 +34,8 @@ const products = [
     oldPrice: null,
     rating: 4.9,
     reviews: "1.8K",
-    badges: [],
+    badges: ["New"],
+    showInChosenForYou: true,
   },
   {
     id: 3,
@@ -40,6 +47,7 @@ const products = [
     rating: 4.7,
     reviews: "893",
     badges: ["Sale"],
+    showInChosenForYou: true,
   },
   {
     id: 4,
@@ -50,7 +58,8 @@ const products = [
     oldPrice: null,
     rating: 4.8,
     reviews: "3.1K",
-    badges: [],
+    badges: ["Best"],
+    showInChosenForYou: true,
   },
   {
     id: 5,
@@ -61,7 +70,8 @@ const products = [
     oldPrice: null,
     rating: 4.6,
     reviews: "5.2K",
-    badges: [],
+    badges: ["New"],
+    showInChosenForYou: true,
   },
   {
     id: 6,
@@ -72,7 +82,8 @@ const products = [
     oldPrice: null,
     rating: 4.9,
     reviews: "2.4K",
-    badges: [],
+    badges: ["Sale"],
+    showInChosenForYou: true,
   },
   {
     id: 7,
@@ -84,6 +95,7 @@ const products = [
     rating: 4.5,
     reviews: "450",
     badges: ["Sale"],
+    showInChosenForYou: true,
   },
   {
     id: 8,
@@ -94,7 +106,68 @@ const products = [
     oldPrice: null,
     rating: 4.7,
     reviews: "1K",
-    badges: [],
+    badges: ["Sale"],
+    showInChosenForYou: true,
+  },
+  {
+    id: 9,
+    brand: "Huda Beauty",
+    name: "Complexion Pro Long-Lasting Foundation",
+    image: HidaBlusher,
+    price: "$49.00",
+    oldPrice: null,
+    rating: 4.7,
+    reviews: "1K",
+    badges: ["Sale"],
+    showInChosenForYou: false,
+  },
+  {
+    id: 10,
+    brand: "Natural",
+    name: "Soothing & Moisture",
+    image: aloevera,
+    price: "$8.00",
+    oldPrice: null,
+    rating: 4.8,
+    reviews: "2.4K",
+    badges: ["New"],
+    showInChosenForYou: false,
+  },
+  {
+    id: 11,
+    brand: "CareVe",
+    name: "Foaming Facial Cleaner",
+    image: cerave,
+    price: "$49.00",
+    oldPrice: null,
+    rating: 4.7,
+    reviews: "1K",
+    badges: ["Best"],
+    showInChosenForYou: false,
+  },
+  {
+    id: 12,
+    brand: "Dove",
+    name: "Invisible Dry / Powder Soft",
+    image: dovepowdersoft,
+    price: "$49.00",
+    oldPrice: null,
+    rating: 4.7,
+    reviews: "1K",
+    badges: ["Best"],
+    showInChosenForYou: false,
+  },
+  {
+    id: 13,
+    brand: "Nivea",
+    name: "Soft Refrehingly",
+    image: niveasoft,
+    price: "$49.00",
+    oldPrice: null,
+    rating: 4.7,
+    reviews: "1K",
+    badges: ["New"],
+    showInChosenForYou: false,
   },
 ];
 

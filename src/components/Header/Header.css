@@ -55,9 +55,12 @@
 
 .header-main {
   width: 100%;
+  max-width: 80rem;
   min-height: 68px;
   margin-inline: auto;
-  padding-block: 8px;
+  padding-bottom: 4px ;
+  padding-left: 1rem;
+  padding-right: 1.25rem;
 
   display: grid;
   grid-template-columns: minmax(170px, 220px) minmax(250px, 1fr) minmax(
@@ -869,6 +872,9 @@
   }
 }
 
+
+
+
 @media (min-width: 901px) {
   .cart-count {
     right: -3px;
@@ -904,7 +910,7 @@
     display: block;
   }
   .announcement-bar {
-    min-height: 30px;
+    min-height: 40px;
     padding-inline: 8px;
     gap: 10px;
   }

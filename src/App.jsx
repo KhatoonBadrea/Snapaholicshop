@@ -8,8 +8,12 @@ import ProductCarousel from "./components/products/ProductCarousel";
 import CategoryCarousel from "./components/categories/CategoryCarousel";
 import ProductTabs from "./components/products/ProductTabs";
 import BrandsSection from "./components/brands/BrandsSection";
+import FAQSection from "./components/faq/FAQSection";
+import Newsletter from "./components/newsletter/Newsletter";
+import Footer from "./components/footer/Footer";
 const App = () => {
   const [cartCount, setCartCount] = useState(0);
+  const [activeProductTab, setActiveProductTab] = useState("best-sellers");
 
   useEffect(() => {
     AOS.init({
@@ -23,7 +27,10 @@ const App = () => {
   return (
     <>
       <LoadingScreen />
-      <Header cartCount={cartCount} />
+      <Header
+        cartCount={cartCount}
+        onSaleClick={() => setActiveProductTab("on-sale")}
+      />
 
       <main>
         <Home />
@@ -31,9 +38,15 @@ const App = () => {
           onAddToBag={() => setCartCount((count) => count + 1)}
         />
         <CategoryCarousel />
-        <ProductTabs />
-              <BrandsSection />
+        <ProductTabs
+          activeTab={activeProductTab}
+          onTabChange={setActiveProductTab}
+        />
+        <BrandsSection />
+        <FAQSection />
+        <Newsletter/>
       </main>
+      <Footer/>
     </>
   );
 };

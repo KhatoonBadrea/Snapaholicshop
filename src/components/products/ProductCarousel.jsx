@@ -14,7 +14,7 @@ function ProductCarousel({
   count = 5,
   itemWidth = 248,
   gap = 14,
-  products = defaultProducts,
+  products = defaultProducts.filter((product) => product.showInChosenForYou),
   onAddToBag,
 }) {
   // حالة تحميل المنتجات
@@ -61,6 +61,7 @@ function ProductCarousel({
       subtitle={subtitle}
       itemWidth={itemWidth}
       gap={gap}
+      seeMoreHref="/shop"
     >
       {products.map((product) => (
         <ProductCard

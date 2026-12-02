@@ -8,7 +8,7 @@ export const productTabs = [
     eyebrow: "CUSTOMER FAVORITES",
     description: "Discover the beauty essentials everyone loves.",
     background: "bg-[#fff]",
-    products: products.filter((product) => [1, 4, 5, 8].includes(product.id)),
+    products: products.filter((product) => product.badges?.includes("Best")),
   },
   {
     id: "new-arrivals",
@@ -16,7 +16,7 @@ export const productTabs = [
     eyebrow: "JUST LANDED",
     description: "Meet the latest additions to your beauty routine.",
     background: "bg-[#fbf1c3]",
-    products: products.filter((product) => [2, 3, 6, 7].includes(product.id)),
+    products: products.filter((product) => product.badges?.includes("New")),
   },
   {
     id: "on-sale",

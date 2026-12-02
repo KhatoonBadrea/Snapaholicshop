@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import Container from "../Hero/Container";
 import "./Header.css";
 
 /*
@@ -109,7 +108,7 @@ function Icon({ name, size = 22 }) {
 const normalize = (value = "") =>
   value.trim().replace(/\s+/g, " ").toLocaleLowerCase("en");
 
-export default function Header({ cartCount = 0 }) {
+export default function Header({ cartCount = 0, onSaleClick }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -204,7 +203,7 @@ export default function Header({ cartCount = 0 }) {
           <div className="announcement-content ">
             <Icon name="truck" size={19} />
             <span>
-              <span className="text-brand">5$</span> delivery &amp;{" "}
+              <span className="text-brand">$5</span> delivery &amp;{" "}
               <span className="text-brand">cash on delivery</span> across
               Lebanon &amp; <span className="text-brand">100%</span> authentic
             </span>
@@ -212,7 +211,7 @@ export default function Header({ cartCount = 0 }) {
         </div>
 
         {/* Main header */}
-        <Container className="header-main">
+        <div className="header-main">
           <div className="header-brand">
             <button
               className="header-menu-button"
@@ -368,7 +367,7 @@ export default function Header({ cartCount = 0 }) {
               )}
             </button>
           </div>
-        </Container>
+        </div>
 
         {/* Mobile search */}
         {/* Mobile search */}
@@ -477,7 +476,7 @@ export default function Header({ cartCount = 0 }) {
           )}
 
           {/* Serial Position: Sale آخر عنصر */}
-          <a href="#sale" className="nav-sale">
+          <a href="#on-sale" className="nav-sale" onClick={onSaleClick}>
             Sale
           </a>
         </nav>
@@ -559,9 +558,12 @@ export default function Header({ cartCount = 0 }) {
 
           <div className="drawer-category">
             <a
-              href="#sale"
+              href="#on-sale"
               className="drawer-category-toggle drawer-sale"
-              onClick={() => setDrawerOpen(false)}
+              onClick={() => {
+                onSaleClick?.();
+                setDrawerOpen(false);
+              }}
             >
               <span>Sale</span>
             </a>

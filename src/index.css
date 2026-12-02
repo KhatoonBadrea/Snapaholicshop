@@ -480,13 +480,38 @@
 ============================== */
 
   /* الحاوية الأساسية لجميع الأقسام */
-  .section-container {
+  /* .section-container {
     @apply w-full py-8;
+  } */
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-5 mt-[2rem] sm:px-8 lg:px-12 ;
   }
 
   /* رأس القسم */
   .section-header {
-    @apply mb-5 flex items-end justify-between gap-4;
+    @apply mb-5 flex items-end justify-between gap-4; 
+  }
+
+  .carousel-section-header {
+    align-items: flex-end;
+  }
+
+  .carousel-see-more {
+    @apply inline-flex shrink-0 items-center gap-1 font-english text-sm font-medium text-text-secondary transition-colors duration-200;
+  }
+
+  .carousel-see-more:hover {
+    color: var(--color-text-primary);
+  }
+
+  .carousel-see-more svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 200ms ease;
+  }
+
+  .carousel-see-more:hover svg {
+    transform: translateX(3px);
   }
 
   .product-tabs-header {
@@ -514,6 +539,63 @@
   /* وصف القسم */
   .section-description {
     @apply font-english text-base leading-normal text-text-secondary;
+  }
+
+  .brands-list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .brands-skeleton-list {
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .brands-list,
+    .brands-skeleton-list {
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 509px) {
+    .brands-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem 0.5rem;
+    }
+
+    .brands-list > .brand-item:nth-child(4):nth-last-child(2) {
+      grid-column: 1;
+    }
+
+    .brands-list > .brand-item:nth-child(5):last-child {
+      grid-column: 3;
+    }
+
+    .brand-item {
+      min-width: 0;
+      gap: 0.5rem;
+    }
+
+    .brand-item > span {
+      max-width: 100%;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+    }
+
+    .brands-skeleton-list .brand-skeleton-logo {
+      width: 64px !important;
+      height: 64px !important;
+    }
   }
 
   /* ==============================
@@ -554,6 +636,23 @@
     flex-basis: var(--carousel-item-width, 248px);
   }
 
+  .product-tabs-carousel .carousel-item {
+    flex-basis: 368px;
+  }
+
+  @media (max-width: 650px) {
+    .product-tabs-carousel .carousel-item {
+      flex-basis: min(78vw, 368px);
+    }
+  }
+
+  @media (hover: none) {
+    .product-tabs-carousel .carousel-arrow {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
   /* أزرار التنقل */
   .carousel-arrow {
     @apply absolute z-10 flex h-11 w-11 items-center justify-center rounded-full border-0 bg-[#454545] text-white opacity-0 shadow-md transition-all duration-300;
@@ -561,6 +660,38 @@
     transform: translateY(-50%);
     pointer-events: none;
   }
+
+
+@layer components {
+  /* الدائرة الصفراء الخاصة بعرض جميع البراندات */
+  .view-all-brands-circle {
+    @apply flex items-center justify-center
+           rounded-full bg-[#FEDB00]
+           transition-all duration-300 ease-out;
+  }
+
+  /* حركة السهم عند المرور */
+  .view-all-brands-arrow {
+    @apply text-[#171717]
+           transition-transform duration-300 ease-out;
+  }
+
+  /* تأثير hover على الدائرة */
+  .group:hover .view-all-brands-circle {
+    @apply scale-105 shadow-lg;
+  }
+
+  /* السهم يتحرك قليلاً باتجاه اليمين */
+  .group:hover .view-all-brands-arrow {
+    @apply translate-x-1;
+  }
+
+  /* تأثير focus للكيبورد */
+  .group:focus-visible .view-all-brands-circle {
+    @apply outline outline-2 outline-offset-4 outline-[#171717];
+  }
+}
+
 
   .carousel-arrow svg {
     width: 20px;
@@ -681,42 +812,31 @@
 
   .product-badge-sale {
     background-color: var(--color-sale);
-    border-radius: var(--radius-full);
-  }
-
-  /* ==============================
-   PRODUCT HOVER ACTIONS
-============================== */
-
-  /* حاوية الأزرار */
-  .product-hover-actions {
-    @apply absolute inset-x-3 bottom-3 z-10 flex translate-y-3 items-center gap-2 opacity-0 invisible transition-all duration-300;
-  }
-
-  /* إظهار الأزرار */
-  .product-card:hover .product-hover-actions,
-  .product-card:focus-within .product-hover-actions {
-    @apply translate-y-0 opacity-100 visible;
+    /* border-radius: var(--radius-full); */
   }
 
   /* الزر المشترك */
   .product-action-btn {
-    @apply flex min-h-10 flex-1 items-center justify-center border border-background-dark px-2 font-english text-xs font-semibold transition-all duration-300;
+    @apply flex min-h-10 w-full items-center justify-center border border-background-dark px-2 font-english text-xs font-semibold transition-all duration-300;
   }
-
-  /* Quick View */
-  .product-action-secondary {
-    @apply bg-background text-text-primary;
-  }
-
-  /* .product-action-secondary:hover {
-    @apply bg-background-dark text-text-light;
-  } */
 
   /* Add To Bag */
   .product-action-primary {
     border: none;
     @apply bg-brand text-text-primary;
+  }
+
+  .product-card-add-to-bag {
+    @apply relative z-10 mt-2;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .product-card-add-to-bag {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(0.5rem);
+    }
+
   }
 
   .product-action-primary:hover {

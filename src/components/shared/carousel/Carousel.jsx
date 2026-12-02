@@ -21,7 +21,7 @@ function Carousel({
     if (
       event.pointerType !== "mouse" ||
       event.button !== 0 ||
-      target.closest("button, a, input, select, textarea") ||
+      target.closest("button, input, select, textarea") ||
       !carousel ||
       carousel.scrollWidth <= carousel.clientWidth
     ) {
@@ -115,6 +115,7 @@ function Carousel({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
+        onDragStart={(event) => event.preventDefault()}
         onClickCapture={(event) => {
           if (!draggedRef.current) return;
           event.preventDefault();

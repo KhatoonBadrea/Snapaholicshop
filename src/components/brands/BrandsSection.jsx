@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import brandsData from "../../consts/brands";
 import BrandStorySkeleton from "./BrandStorySkeleton";
+import ViewAllBrandsButton from "./ViewAllBrandsButton";
 
 function BrandsSection({
   brands = brandsData,
@@ -37,16 +38,13 @@ function BrandsSection({
   }
 
   return (
-    <section className="section-container py-12">
+    <section id="brands" className="section-container py-12">
 
       {/* عنوان القسم */}
       <div className="mb-8 text-center">
 
-        <span className="section-eyebrow">
-          OUR BRANDS
-        </span>
 
-        <h2 className="section-title">
+        <h2 className="section-title mb-[1rem]">
           Discover Your Favorite Brands
         </h2>
 
@@ -56,18 +54,18 @@ function BrandsSection({
 
       </div>
 
-      <div className="flex items-start justify-center gap-5 sm:gap-10">
+      <div className="brands-list">
 
         {visibleBrands.map((brand) => (
           <button
             key={brand.id}
             type="button"
-            className="group flex flex-col items-center gap-3"
+            className="brand-item group flex flex-col items-center gap-3"
             aria-label={`Explore ${brand.name}`}
           >
             {/* الدائرة */}
             <div
-              className="
+              className="brand-logo
                 relative flex h-[76px] w-[76px]
                 items-center justify-center
                 rounded-full 
@@ -99,13 +97,20 @@ function BrandsSection({
           </button>
         ))}
 
-        <button
+        <ViewAllBrandsButton
+  onClick={() => {
+    // الانتقال إلى صفحة جميع البراندات
+    window.location.href = "/brands";
+  }}
+/>
+
+        {/* <button
           type="button"
        
-          className="group flex flex-col items-center gap-3"
+          className="brand-item group flex flex-col items-center gap-3"
         >
           <div
-            className="
+            className="brand-logo
               flex h-[76px] w-[76px]
               items-center justify-center
               rounded-full border-2 border-dashed
@@ -126,7 +131,7 @@ function BrandsSection({
           <span className="text-xs font-medium text-neutral-700">
             View All
           </span>
-        </button>
+        </button> */}
 
       </div>     
 

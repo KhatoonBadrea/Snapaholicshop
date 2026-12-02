@@ -59,7 +59,6 @@ function CategoryCarousel({
   // عرض التصنيفات بعد انتهاء التحميل
   return (
     <CarouselSection
-      eyebrow={eyebrow}
       title={title}
       subtitle={subtitle}
       itemWidth={itemWidth}

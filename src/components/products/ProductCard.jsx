@@ -11,6 +11,8 @@ const slugify = (value) =>
 // بطاقة المنتج
 function ProductCard({ product, onAddToBag }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const productHref = `/products/${product.id}/${product.slug || slugify(product.name)}`;
 
   // إضافة للسلة
@@ -26,7 +28,17 @@ function ProductCard({ product, onAddToBag }) {
   };
 
   return (
-    <article className="product-card group">
+    <article
+      className="product-card group"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsFocused(false);
+        }
+      }}
+    >
       <a
         href={productHref}
         className="product-card-hit-link"
@@ -58,9 +70,8 @@ function ProductCard({ product, onAddToBag }) {
           className="product-image group-hover:scale-[1.07]"
         />
 
-        {/* أزرار الهوفر */}
+        {/* المفضلة */}
         <ProductHoverActions
-          onAddToBag={handleAddToBag}
           onWishlist={handleWishlist}
           isWishlisted={isWishlisted}
         />
@@ -105,9 +116,20 @@ function ProductCard({ product, onAddToBag }) {
           <span className="product-rating-count">
             {product.reviews}
           </span>
-
         </div>
 
+        <button
+          type="button"
+          className="product-action-btn product-action-primary product-card-add-to-bag"
+          style={
+            isHovered || isFocused
+              ? { opacity: 1, visibility: "visible", transform: "translateY(0)" }
+              : undefined
+          }
+          onClick={handleAddToBag}
+        >
+          Add to Bag
+        </button>
       </div>
 
     </article>

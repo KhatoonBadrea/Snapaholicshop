@@ -6,10 +6,24 @@ import { productTabs as defaultTabs } from "../../consts/productTabs";
 // المكونات المشتركة
 import ProductCard from "./ProductCard";
 import ProductTabsSkeleton from "./ProductTabsSkeleton";
+import Carousel from "../shared/carousel/Carousel";
 
-function ProductTabs({ tabs = defaultTabs, count = 4 }) {
+function ProductTabs({
+  tabs = defaultTabs,
+  count = 5,
+  activeTab: selectedTab,
+  onTabChange,
+}) {
   // تحديد التبويب النشط
-  const [activeTab, setActiveTab] = useState(tabs[0]?.id);
+  const [internalActiveTab, setInternalActiveTab] = useState(tabs[0]?.id);
+  const activeTab = selectedTab ?? internalActiveTab;
+
+  const selectTab = (tabId) => {
+    if (selectedTab === undefined) {
+      setInternalActiveTab(tabId);
+    }
+    onTabChange?.(tabId);
+  };
 
   // حالة التحميل
   const [loading, setLoading] = useState(true);
@@ -30,7 +44,7 @@ function ProductTabs({ tabs = defaultTabs, count = 4 }) {
   if (!currentTab) return null;
 
   return (
-    <section className="section-container">
+    <section id="sale" className="section-container">
       {/* عنوان القسم */}
       <div className="section-header product-tabs-header">
         {/* <span className="section-eyebrow">{currentTab.eyebrow}</span> */}
@@ -55,7 +69,8 @@ function ProductTabs({ tabs = defaultTabs, count = 4 }) {
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => selectTab(tab.id)}
+              id={tab.id === "on-sale" ? "on-sale" : undefined}
               className={`
                 rounded-full px-6 py-3
                 font-english text-[13px] font-semibold
@@ -91,22 +106,15 @@ function ProductTabs({ tabs = defaultTabs, count = 4 }) {
           <ProductTabsSkeleton count={count} />
         ) : currentTab.products?.length > 0 ? (
           /* المنتجات */
-          <div
-            className="
-              grid grid-flow-col auto-cols-[78%]
-              gap-4 overflow-x-auto pb-3
-              snap-x snap-mandatory
-              md:grid-flow-row md:auto-cols-auto
-              md:grid-cols-4 md:overflow-visible
-              md:pb-0
-            "
+          <Carousel
+            itemWidth={368}
+            gap={16}
+            className="product-tabs-carousel"
           >
             {currentTab.products.map((product) => (
-              <div key={product.id} className="min-w-0 snap-start">
-                <ProductCard product={product} />
-              </div>
+              <ProductCard key={product.id} product={product} />
             ))}
-          </div>
+          </Carousel>
         ) : (
           /* حالة عدم وجود منتجات */
           <p className="py-12 text-center text-text-secondary">
